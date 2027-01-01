@@ -439,6 +439,14 @@ export function HomePage() {
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan/50 to-transparent"
             aria-hidden="true"
           />
+          <img
+            src="/images/techielot-logo.png"
+            alt="Techielot"
+            width={72}
+            height={72}
+            loading="lazy"
+            className="mx-auto mb-5 h-16 w-16 rounded-full object-cover ring-1 ring-subtle-border sm:h-[72px] sm:w-[72px]"
+          />
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan">
             Techielot
           </p>

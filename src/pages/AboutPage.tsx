@@ -14,8 +14,20 @@ export function AboutPage() {
   return (
     <div className="editorial-container py-14 sm:py-20">
       <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan">About</p>
-        <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-soft-white sm:text-5xl">
+        <div className="flex items-center gap-4">
+          <img
+            src="/images/techielot-logo.png"
+            alt="Techielot official logo"
+            width={64}
+            height={64}
+            className="h-14 w-14 rounded-full object-cover ring-1 ring-subtle-border sm:h-16 sm:w-16"
+          />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan">About</p>
+            <p className="mt-0.5 font-display text-lg font-bold text-soft-white">Techielot Discover</p>
+          </div>
+        </div>
+        <h1 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-soft-white sm:text-5xl">
           A permanent home for technology worth discovering.
         </h1>
         <p className="mt-5 text-base leading-relaxed text-muted-slate sm:text-lg">
