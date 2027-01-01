@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techielot-discover.pages.dev/sitemap.xml
