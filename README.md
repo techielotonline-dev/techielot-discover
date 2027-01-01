@@ -14,7 +14,8 @@ Techielot Discover is the permanent, searchable software discovery platform for 
 - **Animation:** GSAP + `@gsap/react` (`prefers-reduced-motion` compliant)
 - **Icons:** Lucide React
 - **Content Management:** Centralised JSON file (`src/data/apps.json`) with automated build-time validation
-- **Hosting:** Cloudflare Pages Free Tier (`*.pages.dev`)
+- **Hosting:** Cloudflare Workers Static Assets — Free Tier (`₹0`)
+- **Live URL:** `https://techielot-discover.techielotonline.workers.dev`
 - **Source Control:** GitHub (`main` branch auto-deploys)
 
 ---
@@ -151,7 +152,8 @@ Open [`src/data/site.ts`](src/data/site.ts) and populate `social.instagram` and 
 ## Deployment Architecture (Free Tier)
 
 - **Repository:** GitHub (`techielot-discover`, branch `main`)
-- **Host:** Cloudflare Pages Free Tier
+- **Host:** Cloudflare Workers Static Assets — Free Tier (`₹0`)
+- **Live URL:** `https://techielot-discover.techielotonline.workers.dev`
 - **Framework Preset:** Vite
 - **Build Command:** `npm run build`
 - **Build Output Directory:** `dist`
@@ -159,7 +161,7 @@ Open [`src/data/site.ts`](src/data/site.ts) and populate `social.instagram` and 
 - **Security Headers:** Configured in `public/_headers`
 - **SEO & Sitemap:** `scripts/generate-seo.mjs` runs automatically during `prebuild` and outputs `public/sitemap.xml` and `public/robots.txt`, which Vite copies into `dist/`.
 
-> Note: If your live Cloudflare Pages subdomain differs from `https://techielot-discover.pages.dev`, update `siteUrl` in `src/data/site.ts` and `SITE_URL` in your Cloudflare Pages environment variables so canonical links and `sitemap.xml` match exactly.
+> Note: If you later attach a custom domain, update `siteUrl` in `src/data/site.ts` and `SITE_URL` in your Cloudflare build environment variables so canonical links and `sitemap.xml` match exactly.
 
 ---
 

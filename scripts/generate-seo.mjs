@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE_URL = (process.env.SITE_URL || 'https://techielot-discover.pages.dev').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://techielot-discover.techielotonline.workers.dev').replace(/\/+$/, '');
 const appsPath = path.resolve(process.cwd(), 'src/data/apps.json');
 const publicDir = path.resolve(process.cwd(), 'public');
 

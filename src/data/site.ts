@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   tagline: "Technology you didn't know existed.",
   subtitle:
     'Discover useful apps, clever tools and hidden technology gems that make your digital life better.',
-  siteUrl: 'https://techielot-discover.pages.dev',
+  siteUrl: 'https://techielot-discover.techielotonline.workers.dev',
   // Set real, verified Techielot profile URLs here when available.
   // Leave empty to avoid linking to unverified destinations.
   social: {

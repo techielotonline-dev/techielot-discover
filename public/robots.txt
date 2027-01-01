@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://techielot-discover.pages.dev/sitemap.xml
+Sitemap: https://techielot-discover.techielotonline.workers.dev/sitemap.xml
