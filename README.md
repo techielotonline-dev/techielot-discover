@@ -24,11 +24,12 @@ Techielot Discover is the permanent, searchable software discovery platform for 
 ```text
 techielot-discover/
 ├── public/
-│   ├── _headers           # Cloudflare Pages security & caching headers
-│   ├── _redirects         # SPA fallback so deep links refresh cleanly
+│   ├── _headers           # Cloudflare security & caching headers
 │   ├── favicon.svg        # Brand icon
+│   ├── og-image.png       # Social preview image
 │   ├── robots.txt         # Generated automatically on build
 │   └── sitemap.xml        # Generated automatically from published apps
+├── wrangler.jsonc         # Cloudflare static-assets SPA routing config
 ├── scripts/
 │   ├── validate-apps.mjs  # Validates src/data/apps.json before every build
 │   └── generate-seo.mjs   # Generates sitemap.xml & robots.txt before every build
@@ -154,7 +155,7 @@ Open [`src/data/site.ts`](src/data/site.ts) and populate `social.instagram` and 
 - **Framework Preset:** Vite
 - **Build Command:** `npm run build`
 - **Build Output Directory:** `dist`
-- **SPA Routing:** Handled by `public/_redirects` (`/* /index.html 200`)
+- **SPA Routing:** Handled natively by `wrangler.jsonc` (`"not_found_handling": "single-page-application"`). Do not add a `/* /index.html 200` rule to `public/_redirects`, which triggers Cloudflare loop error `[code: 100324]`.
 - **Security Headers:** Configured in `public/_headers`
 - **SEO & Sitemap:** `scripts/generate-seo.mjs` runs automatically during `prebuild` and outputs `public/sitemap.xml` and `public/robots.txt`, which Vite copies into `dist/`.
 
@@ -167,7 +168,7 @@ Open [`src/data/site.ts`](src/data/site.ts) and populate `social.instagram` and 
 | Issue | Fix |
 | --- | --- |
 | Build fails on `validate:apps` | Read the terminal output — it points to the exact entry index and invalid/missing field in `src/data/apps.json` (often a missing comma or wrong date format). |
-| Deep link returns 404 after refresh | Confirm `public/_redirects` exists and is copied into `dist/_redirects` after `npm run build`. |
+| Deep link returns 404 after refresh | Confirm `wrangler.jsonc` includes `"not_found_handling": "single-page-application"` inside `"assets"`. |
 | Draft app visible publicly | Make sure `"published": false` (boolean, not string `"false"`). |
 | Social preview image missing | Add a 1200×630 PNG at `public/og-image.png` to override the default social preview path. |
 | Cloudflare build uses old Node version | Set `NODE_VERSION=20` in Cloudflare Pages → Settings → Environment Variables. |
